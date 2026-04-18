@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Start your development with Meyawo landing page.">
+    <meta name="author" content="Devcrud">
+    <title>My Portfolio</title>
+    <!-- font icons -->
+    <link rel="stylesheet" href="assets/vendors/themify-icons/css/themify-icons.css">
+    <!-- Bootstrap + Meyawo main styles -->
+    <link rel="stylesheet" href="assets/css/meyawo.css">
+
+     <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .education {
+            
+            margin: auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .education h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .edu-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-left: 4px solid #007bff;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+
+        .edu-item h3 {
+            margin: 0;
+            color: #007bff;
+        }
+
+        .edu-item p {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .percentage {
+            font-weight: bold;
+            color: #222;
+        }
+
+        .main {
+            display:flex;
+        }
+    </style>
+     <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7fb;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .skills {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .skills h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .skill-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            background-color: #007bff;
+            color: white;
+        }
+
+        .skill-card h3 {
+            margin: 0;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body data-spy="scroll" data-target=".navbar" data-offset="40" id="home">
+
+    <!-- Page Navbar -->
+    <nav class="custom-navbar" data-spy="affix" data-offset-top="20">
+        <div class="container">
+            <a class="logo" href="#">Portfolio</a>
+            <ul class="nav">
+                <li class="item">
+                    <a class="link" href="#home">Home</a>
+                </li>
+                <li class="item">
+                    <a class="link" href="#about">About</a>
+                </li>
+                <li class="item">
+                    <a class="link" href="#portfolio">Skills</a>
+                </li>
+                
+                <li class="item">
+                    <a class="link" href="#Eduction">Eduction</a>
+                </li>
+                <li class="item">
+                    <a class="link" href="#blog">Projects</a>
+                </li>
+                <li class="item">
+                    <a class="link" href="#contact">Contact</a>
+                </li>
+
+                
+                
+            </ul>
+            <a href="javascript:void(0)" id="nav-toggle" class="hamburger hamburger--elastic">
+                <div class="hamburger-box">
+                    <div class="hamburger-inner"></div>
+                </div>
+            </a>
+        </div>
+    </nav><!-- End of Page Navbar -->
+
+    <!-- page header -->
+    <header id="home" class="header">
+        <div class="overlay"></div>
+        <div class="header-content container">
+            <h1 class="header-title">
+                <span class="up">HI!</span>
+                <span class="down">I am vishakha Shelke</span>
+            </h1>
+            <p class="header-subtitle">FRONTEND WEB DESIGNER</p>
+
+            <button class="btn btn-primary">Visit My Works</button>
+        </div>
+    </header><!-- end of page header -->
+
+    <!-- about section -->
+    <section class="section pt-0" id="about">
+        <!-- container -->
+        <div class="container text-center">
+            <!-- about wrapper -->
+            <div class="about">
+                <div class="about-img-holder">
+                    <img src="assets/imgs/vishakha.png" class="about-img"
+                        alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page">
+                </div>
+                <div class="about-caption">
+                    <p class="section-subtitle">Who Am I ?</p>
+                    <h2 class="section-title mb-3">About Me</h2>
+                    <p>
+                        I am a passionate and dedicated Computer Science postgraduate currently pursuing an M.Sc. in Computer Science,
+                         with a strong foundation built during my BCS graduation. I specialize in Front-End Development 
+                         and have hands-on experience working with HTML, CSS, and JavaScript to create responsive and user-friendly 
+                         web applications.
+                        <br>I enjoy transforming ideas and design concepts into clean, efficient, and maintainable code.
+                         My focus is on building intuitive and visually engaging user interfaces that enhance user 
+                         experience while meeting functional requirements.
+                         <br>
+                         As a continuous learner, I am always exploring new technologies and improving my skills to stay updated with industry trends.
+                          I am eager to contribute to innovative projects and grow as a professional in the field of web development.
+                    </p>
+                   <a href="assets/vishakha.pdf" target="_blank" download class="btn-rounded btn btn-primary mt-4">
+    View / Download CV
+</a>
+                </div>
+            </div><!-- end of about wrapper -->
+        </div><!-- end of container -->
+    </section> <!-- end of about section -->
+
+    <!-- service section -->
+    <!--section class="section" id="service">
+        <div class="container text-center">
+            <p class="section-subtitle">What I Do ?</p>
+            <h6 class="section-title mb-6">Service</h6>
+            < row >
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="body">
+                            <img src="assets/imgs/pencil-case.svg"
+                                alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page"
+                                class="icon">
+                            <h6 class="title">Adipisicing</h6>
+                            <p class="subtitle">Labore velit culpa adipisci excepturi consequuntur itaque in nam
+                                molestias dolorem iste quod.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="body">
+                            <img src="assets/imgs/responsive.svg"
+                                alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page"
+                                class="icon">
+                            <h6 class="title">Sapiente</h6>
+                            <p class="subtitle">Labore velit culpa adipisci excepturi consequuntur itaque in nam
+                                molestias dolorem iste quod.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="body">
+                            <img src="assets/imgs/toolbox.svg"
+                                alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page"
+                                class="icon">
+                            <h6 class="title">Placeat</h6>
+                            <p class="subtitle">Labore velit culpa adipisci excepturi consequuntur itaque in nam
+                                molestias dolorem iste quod.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="body">
+                            <img src="assets/imgs/analytics.svg"
+                                alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page"
+                                class="icon">
+                            <h6 class="title">Iusto</h6>
+                            <p class="subtitle">Labore velit culpa adipisci excepturi consequuntur itaque in nam
+                                molestias dolorem iste quod.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>< end of row >
+        </div>
+    </section--><!-- end of service section -->
+
+    <!-- portfolio section -->
+    <section class="skills" id="portfolio">
+        <div class="container text-center">
+           
+           
+            <!-- row -->
+            <section class="skills">
+        <h1>My Skills</h1>
+
+        <div class="skill-container">
+            <div class="skill-card"><h3>Python</h3></div>
+            <div class="skill-card"><h3>Java</h3></div>
+            <div class="skill-card"><h3>HTML</h3></div>
+            <div class="skill-card"><h3>CSS</h3></div>
+            <div class="skill-card"><h3>JavaScript</h3></div>
+            <div class="skill-card"><h3>Bootstrap</h3></div>
+        </div>
+    </section>
+        </div><!-- end of container -->
+    </section> 
+    <!-- end of portfolio section -->
+
+    
+
+    <!-- section -->
+    <
+    <!-- testimonial section -->
+    <section class="section" id="Eduction">
+        <div class="container text-center">
+           
+            <h6 class="section-title mb-6">Educational Background</h6>
+
+            <!-- row -->
+            <div class="row">
+                <section class="education">
+       
+<div class="main">
+        <div class="edu-item">
+            <h3>M.Sc. Computer Science</h3>
+            <p>Dr. D. Y. Patil ACS College, Pimpri</p>
+            <p>2025 – 2027</p>
+        </div>
+
+        <div class="edu-item">
+            <h3>B.Sc. Computer Science</h3>
+            <p>Rajarshi Shahu Mahavidyalaya, Latur</p>
+            <p>2022 – 2025</p>
+            <p class="percentage">Percentage: 75.42%</p>
+        </div>
+
+        <div class="edu-item">
+            <h3>HSC (Science - PCMB)</h3>
+            <p>Vyankatesh Mahavidyalaya, Gategaon</p>
+            <p>2021 – 2022</p>
+            <p class="percentage">Percentage: 67.00%</p>
+        </div>
+
+        <div class="edu-item">
+            <h3>SSC</h3>
+            <p>M. V. Highschool, Murud Akola</p>
+            <p>2020 – 2021</p>
+            <p class="percentage">Percentage: 83.40%</p>
+        </div>
+    </div>
+    </section>
+
+        </div> <!-- end of container -->
+    </section> <!-- end of testimonial section -->
+
+    <!-- blog section -->
+    <section class="section" id="blog">
+        <!-- container -->
+        <div class="container text-center">
+            <p class="section-subtitle">Recent Posts?</p>
+            <h6 class="section-title mb-6">Projects</h6>
+            <!-- blog-wrapper -->
+            <div class="blog-card">
+                <div class="blog-card-header">
+                    <img src="assets/imgs/car.jpeg" class="blog-card-img"
+                        alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page">
+                </div>
+                <div class="blog-card-body">
+                    <h4 class="blog-card-title">Car Service Management System</h4>
+
+                        
+                        <p>Carsguru, A web-based platform designed to develop
+a system that allows customers to rent any car as
+per their needs on the selected date for required time
+and in any of the selected cities.
+</p>
+<h6> Key Features</h6>
+                        <ul>
+                            <li>Sticky top navigation bar </li>
+                            <li> Developer and SEO-friendly code</li>
+                            <li> Service booking form UI</li>
+                            <li>12 howers Service </li>
+                            <li> Admin Panel</li>
+                        </ul>
+                        
+                </div>
+            </div><!-- end of blog wrapper -->
+
+            <!-- blog-wrapper -->
+            <div class="blog-card">
+                <div class="blog-card-header">
+                    <img src="assets/imgs/farm.png" class="blog-card-img"
+                        alt="Download free bootstrap 4 landing page, free boootstrap 4 templates, Download free bootstrap 4.1 landing page, free boootstrap 4.1.1 templates, meyawo Landing page">
+                </div>
+                <div class="blog-card-body">
+                    <h5 class="blog-card-title">Digital Farming System
+</h6>
+
+                       
+
+                        <p>Android Application in Java Digital Farming App, A digital solution aimed at helping
+Farmers with crop-related information, modern
+Techniques, and resource management.
+</p>
+<h6> Key Features</h6>
+                        <ul>
+                            <li>Smart crop monitoring using digital tools </li>
+                            <li> Real-time weather updates and farming suggestions</li>
+                            <li> Soil data tracking for better crop decisions</li>
+                            <li>User-friendly interface for farmers</li>
+                            <li>Crop recommendation based on environmental conditions</li>
+                        </ul>
+
+                       
+                </div>
+            </div><!-- end of blog wrapper -->
+
+        </div><!-- end of container -->
+    </section><!-- end of blog section -->
+
+    <!-- contact section -->
+    <section class="section" id="contact">
+        <div class="container text-center">
+            <p class="section-subtitle">How can you communicate?</p>
+            <h6 class="section-title mb-5">Contact Me</h6>
+            <!-- contact form -->
+            <form action="" class="contact-form col-md-10 col-lg-8 m-auto">
+                <div class="form-row">
+                    <div class="form-group col-sm-6">
+                        <input type="text" size="50" class="form-control" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group col-sm-6">
+                        <input type="email" class="form-control" placeholder="Enter Email" requried>
+                    </div>
+                    <div class="form-group col-sm-12">
+                        <textarea name="comment" id="comment" rows="6" class="form-control"
+                            placeholder="Write Something"></textarea>
+                    </div>
+                    <div class="form-group col-sm-12 mt-3">
+                        <input type="submit" value="Send Message" class="btn btn-outline-primary rounded">
+                    </div>
+                </div>
+            </form><!-- end of contact form -->
+        </div><!-- end of container -->
+    </section><!-- end of contact section -->
+
+    <!-- footer -->
+    <div class="container">
+        <footer class="footer">
+            <p class="mb-0">Developed
+                <!--script>document.write(new Date().getFullYear())</!-script-->  <a
+                    href="http://www.devcrud.com">By </a> Vishakha <a
+                    href="https://themewagon.com">Shelke</a>
+            </p>
+            <div class="social-links text-right m-auto ml-sm-auto">
+                <a href="javascript:void(0)" class="link"><i class="ti-facebook"></i></a>
+                <a href="javascript:void(0)" class="link"><i class="ti-twitter-alt"></i></a>
+                <a href="javascript:void(0)" class="link"><i class="ti-google"></i></a>
+                <a href="javascript:void(0)" class="link"><i class="ti-pinterest-alt"></i></a>
+                <a href="javascript:void(0)" class="link"><i class="ti-instagram"></i></a>
+                <a href="javascript:void(0)" class="link"><i class="ti-rss"></i></a>
+            </div>
+        </footer>
+    </div> <!-- end of page footer -->
+
+    <!-- core  -->
+    <script src="assets/vendors/jquery/jquery-3.4.1.js"></script>
+    <script src="assets/vendors/bootstrap/bootstrap.bundle.js"></script>
+
+    <!-- bootstrap 3 affix -->
+    <script src="assets/vendors/bootstrap/bootstrap.affix.js"></script>
+
+    <!-- Meyawo js -->
+    <script src="assets/js/meyawo.js"></script>
+
+</body>
+
+</html>
