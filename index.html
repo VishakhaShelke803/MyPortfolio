@@ -60,6 +60,73 @@
 
         .main {
             display:flex;
+            position: relative;
+        }
+
+        /* Education Timeline Animations */
+        .edu-item {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+            position: relative;
+        }
+
+        .edu-item:nth-child(odd) {
+            transform: translateX(50px);
+        }
+
+        .edu-item.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .edu-item::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #007bff;
+            z-index: 2;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.5s ease-out;
+        }
+
+        .edu-item.animate::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .edu-item::after {
+            content: '';
+            position: absolute;
+            left: -14px;
+            top: 32px;
+            width: 2px;
+            height: 0;
+            background: #007bff;
+            opacity: 0.3;
+            transition: height 0.8s ease-out;
+        }
+
+        .edu-item:last-child::after {
+            display: none;
+        }
+
+        .edu-item.animate::after {
+            height: calc(100% + 20px);
+        }
+
+        .edu-item:hover {
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0,123,255,0.2);
+        }
+
+        .edu-item:nth-child(odd):hover {
+            transform: translateX(-10px) scale(1.02);
         }
 
         .btn:hover {
@@ -121,6 +188,499 @@
             margin: 0;
             font-size: 18px;
         }
+
+        /* Enhanced Skills Section with Progress Bars */
+        .skill-card {
+            perspective: 1000px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .skill-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .skill-card:hover .skill-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .skill-card-front,
+        .skill-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .skill-card-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+        }
+
+        .skill-progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .skill-progress-bar {
+            height: 100%;
+            background: white;
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+
+        .skill-percentage {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* Animate skills on scroll */
+        .skill-card.animate .skill-progress-bar {
+            width: var(--skill-level);
+        }
+
+        /* Skill level definitions */
+        .skill-card[data-skill="Python"] { --skill-level: 85%; }
+        .skill-card[data-skill="Java"] { --skill-level: 75%; }
+        .skill-card[data-skill="HTML"] { --skill-level: 90%; }
+        .skill-card[data-skill="CSS"] { --skill-level: 85%; }
+        .skill-card[data-skill="JavaScript"] { --skill-level: 80%; }
+        .skill-card[data-skill="Bootstrap"] { --skill-level: 75%; }
+
+        /* Project Cards Animations */
+        .blog-card {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .blog-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(0,123,255,0.3);
+        }
+
+        .blog-card-header {
+            overflow: hidden;
+            height: 200px;
+            position: relative;
+        }
+
+        .blog-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .blog-card:hover .blog-card-img {
+            transform: scale(1.1);
+        }
+
+        .blog-card-body {
+            padding: 25px;
+            background: white;
+            position: relative;
+            z-index: 1;
+        }
+
+        .blog-card-body h4,
+        .blog-card-body h5 {
+            margin-bottom: 15px;
+            color: #333;
+            transition: color 0.3s ease;
+        }
+
+        .blog-card:hover .blog-card-body h4,
+        .blog-card:hover .blog-card-body h5 {
+            color: #007bff;
+        }
+
+        .blog-card-body p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .blog-card:hover .blog-card-body p {
+            opacity: 1;
+        }
+
+        .blog-card-body ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .blog-card-body li {
+            padding: 5px 0;
+            color: #555;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s ease;
+        }
+
+        .blog-card:hover .blog-card-body li {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .blog-card:hover .blog-card-body li:nth-child(1) { transition-delay: 0.1s; }
+        .blog-card:hover .blog-card-body li:nth-child(2) { transition-delay: 0.2s; }
+        .blog-card:hover .blog-card-body li:nth-child(3) { transition-delay: 0.3s; }
+        .blog-card:hover .blog-card-body li:nth-child(4) { transition-delay: 0.4s; }
+        .blog-card:hover .blog-card-body li:nth-child(5) { transition-delay: 0.5s; }
+
+        .blog-card-body li::before {
+            content: '>';
+            color: #007bff;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .blog-card-title a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        .blog-card-title a:hover {
+            color: #007bff;
+        }
+
+        /* Scroll Animations - Parallax and Fade-in Effects */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in-left.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in-right.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s ease-out;
+        }
+
+        .scale-in.animate {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Parallax effect for header */
+        .header {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        /* Parallax scrolling for sections */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Section animations */
+        .section {
+            position: relative;
+        }
+
+        .section-subtitle {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .section-subtitle.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out 0.2s;
+        }
+
+        .section-title.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* About section animations */
+        .about-img-holder {
+            opacity: 0;
+            transform: translateX(-50px) scale(0.9);
+            transition: all 0.8s ease-out;
+        }
+
+        .about-img-holder.animate {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+        }
+
+        .about-caption {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease-out 0.3s;
+        }
+
+        .about-caption.animate {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Skills section animations */
+        .skills h1 {
+            opacity: 0;
+            transform: translateY(-30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .skills h1.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-card {
+            opacity: 0;
+            transform: translateY(30px) scale(0.9);
+            transition: all 0.6s ease-out;
+        }
+
+        .skill-card.animate {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Contact form animations */
+        .contact-form {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .contact-form.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-group {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+
+        .form-group.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer animations */
+        .footer {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .footer.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #007bff, #0056b3);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* Header Section Animations */
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-title .up {
+            display: block;
+            opacity: 0;
+            transform: translateY(-50px);
+            animation: fadeInDown 1s ease-out forwards;
+            color: white;
+        }
+
+        .header-title .down {
+            display: block;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            color: white;
+        }
+
+        .header-subtitle {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 1s ease-out 1s forwards;
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: 0.15em;
+            color: white;
+        }
+
+        .header-subtitle.typing {
+            border-right: 3px solid #007bff;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes fadeInDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #007bff; }
+        }
+
+        .header .btn {
+            opacity: 0;
+            transform: translateY(30px) scale(0.8);
+            animation: scaleIn 0.8s ease-out 1.5s forwards;
+        }
+
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Floating animation for header elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .header-title .up.animate {
+            animation: fadeInDown 1s ease-out forwards, float 3s ease-in-out infinite 1s;
+        }
+
+        /* Parallax background effect */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,96C1248,75,1344,53,1392,42.7L1440,32L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            z-index: 1;
+        }
+        
     </style>
 </head>
 
@@ -278,12 +838,90 @@
         <h1>My Skills</h1>
 
         <div class="skill-container">
-            <div class="skill-card"><h3>Python</h3></div>
-            <div class="skill-card"><h3>Java</h3></div>
-            <div class="skill-card"><h3>HTML</h3></div>
-            <div class="skill-card"><h3>CSS</h3></div>
-            <div class="skill-card"><h3>JavaScript</h3></div>
-            <div class="skill-card"><h3>Bootstrap</h3></div>
+            <div class="skill-card" data-skill="Python">
+                <div class="skill-card-inner">
+                    <div class="skill-card-front">
+                        <h3>Python</h3>
+                    </div>
+                    <div class="skill-card-back">
+                        <h3>Python</h3>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar"></div>
+                        </div>
+                        <div class="skill-percentage">85%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card" data-skill="Java">
+                <div class="skill-card-inner">
+                    <div class="skill-card-front">
+                        <h3>Java</h3>
+                    </div>
+                    <div class="skill-card-back">
+                        <h3>Java</h3>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar"></div>
+                        </div>
+                        <div class="skill-percentage">75%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card" data-skill="HTML">
+                <div class="skill-card-inner">
+                    <div class="skill-card-front">
+                        <h3>HTML</h3>
+                    </div>
+                    <div class="skill-card-back">
+                        <h3>HTML</h3>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar"></div>
+                        </div>
+                        <div class="skill-percentage">90%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card" data-skill="CSS">
+                <div class="skill-card-inner">
+                    <div class="skill-card-front">
+                        <h3>CSS</h3>
+                    </div>
+                    <div class="skill-card-back">
+                        <h3>CSS</h3>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar"></div>
+                        </div>
+                        <div class="skill-percentage">85%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card" data-skill="JavaScript">
+                <div class="skill-card-inner">
+                    <div class="skill-card-front">
+                        <h3>JavaScript</h3>
+                    </div>
+                    <div class="skill-card-back">
+                        <h3>JavaScript</h3>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar"></div>
+                        </div>
+                        <div class="skill-percentage">80%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="skill-card" data-skill="Bootstrap">
+                <div class="skill-card-inner">
+                    <div class="skill-card-front">
+                        <h3>Bootstrap</h3>
+                    </div>
+                    <div class="skill-card-back">
+                        <h3>Bootstrap</h3>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar"></div>
+                        </div>
+                        <div class="skill-percentage">75%</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
         </div><!-- end of container -->
@@ -351,7 +989,6 @@
                 </div>
                 <div class="blog-card-body">
                     <h4 class="blog-card-title"><a href="https://github.com/VishakhaShelke803/CarsGuru" target="_blank">Car Service Management System</a></h4>
-
                         
                         <p>Carsguru, A web-based platform designed to develop
 a system that allows customers to rent any car as
@@ -456,6 +1093,169 @@ Techniques, and resource management.
 
     <!-- Meyawo js -->
     <script src="assets/js/meyawo.js"></script>
+
+    <!-- Custom Animation Script -->
+    <script>
+        // Scroll-triggered animations
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.edu-item, .blog-card, .skill-card, .section-subtitle, .section-title, .about-img-holder, .about-caption, .skills h1, .contact-form, .form-group, .footer');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+                const windowHeight = window.innerHeight;
+                
+                // Check if element is in viewport
+                if (elementTop < windowHeight - 100 && elementBottom > 0) {
+                    element.classList.add('animate');
+                }
+            });
+        }
+
+        // Scroll indicator
+        function updateScrollIndicator() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            
+            let scrollIndicator = document.querySelector('.scroll-indicator');
+            if (!scrollIndicator) {
+                scrollIndicator = document.createElement('div');
+                scrollIndicator.className = 'scroll-indicator';
+                document.body.appendChild(scrollIndicator);
+            }
+            scrollIndicator.style.width = scrollPercent + '%';
+        }
+
+        // Typing effect for header subtitle
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Header animations on page load
+        function initHeaderAnimations() {
+            const headerSubtitle = document.querySelector('.header-subtitle');
+            if (headerSubtitle) {
+                const originalText = headerSubtitle.textContent;
+                setTimeout(() => {
+                    headerSubtitle.classList.add('typing');
+                    typeWriter(headerSubtitle, originalText, 70);
+                }, 1500);
+            }
+
+            // Add floating animation to "HI!" text
+            const hiText = document.querySelector('.header-title .up');
+            if (hiText) {
+                setTimeout(() => {
+                    hiText.classList.add('animate');
+                }, 1000);
+            }
+        }
+
+        // Parallax scrolling effect
+        function parallaxScroll() {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.header');
+            
+            parallaxElements.forEach(element => {
+                const speed = element.dataset.speed || 0.5;
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        }
+
+        // Staggered animations
+        function animateEducationItems() {
+            const eduItems = document.querySelectorAll('.edu-item');
+            eduItems.forEach((item, index) => {
+                item.style.transitionDelay = `${index * 0.2}s`;
+            });
+        }
+
+        function animateProjectCards() {
+            const blogCards = document.querySelectorAll('.blog-card');
+            blogCards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.3}s`;
+            });
+        }
+
+        function animateSkillsCards() {
+            const skillCards = document.querySelectorAll('.skill-card');
+            skillCards.forEach((card, index) => {
+                card.style.transitionDelay = `${index * 0.1}s`;
+            });
+        }
+
+        function animateFormGroups() {
+            const formGroups = document.querySelectorAll('.form-group');
+            formGroups.forEach((group, index) => {
+                group.style.transitionDelay = `${index * 0.1}s`;
+            });
+        }
+
+        // Initialize all animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial animations
+            setTimeout(animateOnScroll, 100);
+            updateScrollIndicator();
+            initHeaderAnimations();
+            
+            // Set up staggered animations
+            animateEducationItems();
+            animateProjectCards();
+            animateSkillsCards();
+            animateFormGroups();
+        });
+
+        // Event listeners
+        window.addEventListener('scroll', function() {
+            animateOnScroll();
+            updateScrollIndicator();
+            parallaxScroll();
+        });
+
+        window.addEventListener('resize', function() {
+            animateOnScroll();
+            updateScrollIndicator();
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover sound effect for skill cards (optional enhancement)
+        document.querySelectorAll('.skill-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                // Add a subtle hover effect
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
 
 </body>
 
